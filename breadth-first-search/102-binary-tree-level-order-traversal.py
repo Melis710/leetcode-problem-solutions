@@ -7,6 +7,9 @@
 
 from collections import deque
 class Solution:
+    # Breadth First Search (BFS)
+    # time complexity: O(N)
+    # space complexity: O(W) - Width could be N/2 which is represented as O(N) in worst case
     def levelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:
         if not root:  # early exit if no root
             return []
