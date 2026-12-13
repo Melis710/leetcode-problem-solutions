@@ -23,3 +23,21 @@ class Solution:
                     queue.append(node.left)
         
         return res
+
+class Solution:
+    # Recursive Preorder (root -> right -> left) right before left DFS
+    # time complexity: O(N)
+    # space complexity: O(H)
+    def rightSideView(self, root: TreeNode | None) -> list[int]:
+        res = []
+        
+        def dfs(node, depth) -> None:
+            if node is None:
+                return 
+            if depth == len(res):
+                res.append(node.val)
+            dfs(node.right, depth + 1)
+            dfs(node.left, depth + 1)
+            
+        dfs(root, 0)
+        return res
