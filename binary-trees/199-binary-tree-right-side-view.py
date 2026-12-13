@@ -25,7 +25,7 @@ class Solution:
         return res
 
 class Solution:
-    # Recursive Preorder (root -> right -> left) right before left DFS
+    # Recursive Preorder (root -> right -> left) right-before-left DFS
     # time complexity: O(N)
     # space complexity: O(H)
     def rightSideView(self, root: TreeNode | None) -> list[int]:
@@ -41,3 +41,29 @@ class Solution:
             
         dfs(root, 0)
         return res
+
+class Solution:
+    # Standard Recursive Preorder DFS 
+    # left-before-right
+    # IDEA: traverse left before right but override value in the list at revisited depth
+    # since right subtrees will be visited later, the values in the resulting list will belong to the rightmost nodes at every depth (depth is index of our list here)
+    
+    # time complexity: O(N)
+    # space complexity: O(H)
+    def rightSideView(self, root: TreeNode | None) -> list[int]:
+        right_at_depth = []
+        
+        def dfs(node, depth) -> None:
+            if node is None:
+                return 
+
+            if len(right_at_depth) == depth:  # new right side value to add at new depth, depth is our index
+                right_at_depth.append(node.val)  # expand the list with new element
+            else:  # depth < len
+                right_at_depth[depth] = node.val  # override with the current node value (eventually rightmost node)
+
+            dfs(node.left, depth + 1)
+            dfs(node.right, depth + 1)  # since right subtree is visited later, updated values will be of rightmost side
+            
+        dfs(root, 0)
+        return right_at_depth
